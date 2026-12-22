@@ -1,10 +1,6 @@
 .hero-editorial {
   position: relative;
   background-color: #ffffff;
-  background-image:
-    linear-gradient(to right, rgba(108, 0, 18, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(108, 0, 18, 0.035) 1px, transparent 1px);
-  background-size: 36px 36px;
   border-bottom: 1px solid var(--border-hairline);
   overflow: hidden;
 }
@@ -63,7 +59,7 @@
 
 .hero-title-line {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   min-height: 0.96em;
 }
 
@@ -80,11 +76,12 @@
 
 .hero-cursor {
   display: inline-block;
-  width: 0.065em;
-  height: 0.86em;
-  margin-left: 0.12em;
+  width: 0.22em;
+  height: 0.22em;
+  margin-left: 0.08em;
+  border-radius: 50%;
   background-color: var(--burgundy-800);
-  vertical-align: middle;
+  flex-shrink: 0;
 }
 
 .hero-cursor.is-idle {
@@ -157,10 +154,6 @@
 }
 
 @media (min-width: 640px) {
-  .hero-editorial {
-    background-size: 46px 46px;
-  }
-
   .hero-stage {
     display: flex;
     flex-direction: column;
