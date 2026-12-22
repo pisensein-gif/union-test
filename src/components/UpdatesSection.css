@@ -1,0 +1,182 @@
+.updates-preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.25rem;
+}
+
+.updates-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+
+.updates-filter-pill {
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-medium);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-xs);
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.updates-filter-pill:hover {
+  background: var(--surface-subtle);
+  color: var(--burgundy-950);
+}
+
+.updates-filter-pill.is-active {
+  background: var(--burgundy-800);
+  border-color: var(--burgundy-800);
+  color: #ffffff;
+}
+
+.updates-list {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.update-card {
+  position: relative;
+  background-color: var(--surface);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--burgundy-800);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.update-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-medium);
+  border-left-color: var(--burgundy-800);
+}
+
+.update-body-wrap {
+  padding: clamp(1.4rem, 3vw, 2rem);
+}
+
+.update-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+
+.update-category {
+  padding: 0.24rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+  color: var(--burgundy-800);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.update-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.update-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.2vw, 1.48rem);
+  font-weight: 700;
+  color: var(--burgundy-950);
+  line-height: 1.25;
+}
+
+.update-paragraphs {
+  display: grid;
+  gap: 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.update-paragraphs p {
+  margin: 0;
+}
+
+.update-toggle-btn {
+  margin-top: 1.15rem;
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-medium);
+  background: var(--surface-subtle);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--burgundy-800);
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.update-toggle-btn:hover {
+  background: var(--burgundy-800);
+  border-color: var(--burgundy-800);
+  color: #ffffff;
+}
+
+.updates-empty-card {
+  max-width: 600px;
+  margin-inline: auto;
+  text-align: center;
+  padding: clamp(2.75rem, 5vw, 3.75rem) clamp(1.5rem, 4vw, 2.5rem);
+  background-color: var(--surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.updates-empty-title {
+  margin: 0.2rem 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+  font-weight: 700;
+  color: var(--burgundy-950);
+}
+
+.updates-empty-desc {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+@media (max-width: 639px) {
+  .updates-filter-bar {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+    margin-bottom: 1.75rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .updates-filter-pill {
+    flex-shrink: 0;
+  }
+}
