@@ -4,5 +4,8 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig(({ command }) => ({
   plugins: [react()],
-  base: command === 'build' ? '/union-test/' : '/',
+  base:
+    command === 'build' && process.env.GITHUB_PAGES === 'true'
+      ? '/union-test/'
+      : '/',
 }))
