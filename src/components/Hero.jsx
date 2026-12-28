@@ -3,9 +3,8 @@ import { ArrowRightIcon } from './Icons'
 import './Hero.css'
 
 const LINES = [
-  { text: 'FOR THE', accent: false, start: 0 },
-  { text: 'STUDENTS OF', accent: false, start: 7 },
-  { text: 'CET', accent: true, start: 18 },
+  { text: 'YOUR VISION', accent: false, start: 0 },
+  { text: 'OUR MISSION', accent: true, start: 11 },
 ]
 
 const TOTAL_CHARS = LINES.reduce((sum, line) => sum + line.text.length, 0)
@@ -65,7 +64,7 @@ export function Hero() {
       <div className="hero-stage">
         <div className="hero-content-wrap">
           <div className="hero-copy-block">
-            <h1 className="hero-title" aria-label="FOR THE STUDENTS OF CET">
+            <h1 className="hero-title" aria-label="YOUR VISION OUR MISSION">
               <span className="hero-title-ghost" aria-hidden="true">
                 {LINES.map((line) => (
                   <span

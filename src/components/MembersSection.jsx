@@ -82,9 +82,8 @@ export function MembersSection() {
                   {rep.code}
                 </div>
                 <div className="rep-info">
-                  <span className="rep-code">{rep.code}</span>
-                  <h3 className="rep-title">{rep.department}</h3>
-                  <p className="rep-sub">{rep.name} &bull; 2026–27</p>
+                  <span className="rep-code">{rep.department}</span>
+                  <h3 className="rep-title">{rep.name}</h3>
                 </div>
               </article>
             ))}
@@ -109,8 +108,8 @@ export function MembersSection() {
                   {rep.code}
                 </div>
                 <div className="rep-info">
-                  <h3 className="rep-title">{rep.program}</h3>
-                  <p className="rep-sub">PG Degree Representative &bull; 2026–27</p>
+                  <span className="rep-code">{rep.program}</span>
+                  <h3 className="rep-title">{rep.name}</h3>
                 </div>
               </article>
             ))}
