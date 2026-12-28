@@ -1,15 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
 import { ContactSection } from './components/ContactSection'
-import { DroppingSoon } from './components/DroppingSoon'
 import { EventsSection } from './components/EventsSection'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { MembersSection } from './components/MembersSection'
 import { Navbar } from './components/Navbar'
 import { UpdatesSection } from './components/UpdatesSection'
-
-// Temporary pre-launch lock: set to false when ready to open the full site.
-const DROPPING_SOON_MODE = true
 
 function parseHash() {
   const hash = window.location.hash || '#/'
@@ -49,10 +45,6 @@ function App() {
       window.scrollTo({ top: 0, behavior: 'smooth' })
     }
   }, [])
-
-  if (DROPPING_SOON_MODE) {
-    return <DroppingSoon />
-  }
 
   return (
     <div
