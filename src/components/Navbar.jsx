@@ -6,7 +6,7 @@ import './Navbar.css'
 const NAV_ITEMS = [
   { id: 'home', label: 'Home', href: '#/' },
   { id: 'members', label: 'Members', href: '#/#members' },
-  { id: 'cet-connect', label: 'CET Connect', href: '#/cet-connect', featured: true },
+  { id: 'future-of-cet', label: 'Future of CET', href: '#/future-of-cet', featured: true },
   { id: 'updates', label: 'Union Updates', href: '#/updates' },
   { id: 'news', label: 'News & Events', href: '#/news' },
   { id: 'contact', label: 'Contact Us', href: '#/contact' },

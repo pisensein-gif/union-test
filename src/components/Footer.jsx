@@ -53,8 +53,8 @@ export function Footer({ onNavigate, onOpenSuggestion }) {
                 </a>
               </li>
               <li>
-                <a href="#/cet-connect" onClick={(e) => go(e, 'cet-connect')}>
-                  CET Connect
+                <a href="#/future-of-cet" onClick={(e) => go(e, 'future-of-cet')}>
+                  Future of CET
                 </a>
               </li>
               <li>

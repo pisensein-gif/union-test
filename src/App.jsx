@@ -16,7 +16,9 @@ function parseHash() {
   const hash = window.location.hash || '#/'
   if (hash.startsWith('#/updates')) return 'updates'
   if (hash.startsWith('#/news')) return 'news'
-  if (hash.startsWith('#/cet-connect')) return 'cet-connect'
+  if (hash.startsWith('#/future-of-cet') || hash.startsWith('#/cet-connect')) {
+    return 'future-of-cet'
+  }
   if (hash.startsWith('#/contact')) return 'contact'
   if (hash.startsWith('#/admin')) return 'admin'
   return 'home'
@@ -129,12 +131,12 @@ function App() {
           </>
         )}
 
-        {activeView === 'cet-connect' && (
+        {activeView === 'future-of-cet' && (
           <>
             <div className="page-banner">
               <div className="container page-banner-inner">
-                <span className="eyebrow">Public Dialogue &amp; Legacy</span>
-                <h1 className="page-banner-title">CET Connect</h1>
+                <span className="eyebrow">Seminar &bull; Public Dialogue</span>
+                <h1 className="page-banner-title">Future of CET</h1>
                 <p className="page-banner-desc">
                   Charting the future of the College of Engineering Trivandrum as a
                   public institution in its 89th year — bringing together students,
