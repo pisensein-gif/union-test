@@ -135,7 +135,7 @@ function App() {
           <>
             <div className="page-banner">
               <div className="container page-banner-inner">
-                <span className="eyebrow">Seminar &bull; Public Dialogue</span>
+                <span className="eyebrow">Public Dialogue</span>
                 <h1 className="page-banner-title">Future of CET</h1>
                 <p className="page-banner-desc">
                   Charting the future of the College of Engineering Trivandrum as a

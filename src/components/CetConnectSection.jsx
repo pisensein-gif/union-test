@@ -51,9 +51,7 @@ export function CetConnectSection({ onOpenSuggestion, onNavigate }) {
 
           <div className="cet-connect-copy-col">
             <div className="cet-connect-badges">
-              <span className="cet-connect-pill is-primary">Seminar</span>
-              <span className="cet-connect-pill">Est. 1939 &bull; 89th Year</span>
-              <span className="cet-connect-pill">College Union 2026–27</span>
+              <span className="cet-connect-pill is-primary">College Union 2026–27</span>
             </div>
 
             <h2 className="cet-connect-title">Future of CET</h2>
