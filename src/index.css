@@ -9,6 +9,8 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -17,7 +19,8 @@ body {
   color: var(--text-primary);
   background-color: var(--canvas);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -53,10 +56,13 @@ button {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 .app-main {
   flex: 1;
+  min-width: 0;
 }
 
 /* Section Scaffolding */

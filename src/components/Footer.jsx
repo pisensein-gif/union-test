@@ -2,7 +2,7 @@ import { UNION_META } from '../data/unionData'
 import { InstagramIcon, MailIcon } from './Icons'
 import './Footer.css'
 
-export function Footer({ onNavigate }) {
+export function Footer({ onNavigate, onOpenSuggestion }) {
   const go = (e, view, anchor) => {
     e.preventDefault()
     onNavigate(view, anchor)
@@ -53,8 +53,24 @@ export function Footer({ onNavigate }) {
                 </a>
               </li>
               <li>
+                <a href="#/cet-connect" onClick={(e) => go(e, 'cet-connect')}>
+                  CET Connect
+                </a>
+              </li>
+              <li>
                 <a href="#/contact" onClick={(e) => go(e, 'contact')}>
                   Contact Us
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#/suggestions"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    onOpenSuggestion?.()
+                  }}
+                >
+                  Suggestions &amp; Complaints
                 </a>
               </li>
             </ul>

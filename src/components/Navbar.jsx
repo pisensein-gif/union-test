@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react'
 import { UNION_META } from '../data/unionData'
-import { CloseIcon, MenuIcon } from './Icons'
+import { CloseIcon, MenuIcon, MessageSquareIcon } from './Icons'
 import './Navbar.css'
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home', href: '#/' },
   { id: 'members', label: 'Members', href: '#/#members' },
+  { id: 'cet-connect', label: 'CET Connect', href: '#/cet-connect', featured: true },
   { id: 'updates', label: 'Union Updates', href: '#/updates' },
   { id: 'news', label: 'News & Events', href: '#/news' },
   { id: 'contact', label: 'Contact Us', href: '#/contact' },
 ]
 
-export function Navbar({ activeView, onNavigate }) {
+export function Navbar({ activeView, onNavigate, onOpenSuggestion }) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -66,13 +67,24 @@ export function Navbar({ activeView, onNavigate }) {
               <a
                 key={item.id}
                 href={item.href}
-                className={`nav-link ${isActive ? 'is-active' : ''}`}
+                className={`nav-link ${item.featured ? 'is-featured' : ''} ${isActive ? 'is-active' : ''}`}
                 onClick={(e) => handleLinkClick(e, item)}
               >
                 {item.label}
               </a>
             )
           })}
+          <button
+            type="button"
+            className="nav-action-btn"
+            onClick={() => {
+              setMobileOpen(false)
+              onOpenSuggestion?.()
+            }}
+          >
+            <MessageSquareIcon size={15} />
+            <span>Suggestions</span>
+          </button>
         </nav>
 
         <button
@@ -97,13 +109,24 @@ export function Navbar({ activeView, onNavigate }) {
                 <a
                   key={item.id}
                   href={item.href}
-                  className={`nav-mobile-link ${isActive ? 'is-active' : ''}`}
+                  className={`nav-mobile-link ${item.featured ? 'is-featured' : ''} ${isActive ? 'is-active' : ''}`}
                   onClick={(e) => handleLinkClick(e, item)}
                 >
                   {item.label}
                 </a>
               )
             })}
+            <button
+              type="button"
+              className="nav-mobile-action"
+              onClick={() => {
+                setMobileOpen(false)
+                onOpenSuggestion?.()
+              }}
+            >
+              <MessageSquareIcon size={16} />
+              <span>Suggestions &amp; Complaints</span>
+            </button>
           </div>
         </nav>
       )}

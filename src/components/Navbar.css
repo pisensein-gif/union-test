@@ -115,6 +115,51 @@
   box-shadow: var(--shadow-xs);
 }
 
+.nav-link.is-featured {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  color: var(--burgundy-900);
+  background-color: var(--surface-subtle);
+  border-color: var(--border-medium);
+  font-weight: 700;
+}
+
+.nav-link.is-featured:hover {
+  background-color: var(--surface-muted);
+  border-color: var(--burgundy-800);
+  color: var(--burgundy-950);
+}
+
+.nav-link.is-featured.is-active {
+  color: #ffffff;
+  background-color: var(--burgundy-800);
+  border-color: var(--burgundy-800);
+}
+
+.nav-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: 0.2rem;
+  padding: 0.52rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--burgundy-800);
+  background-color: var(--surface);
+  color: var(--burgundy-800);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.nav-action-btn:hover {
+  background-color: var(--burgundy-800);
+  color: #ffffff;
+  box-shadow: var(--shadow-xs);
+}
+
 .nav-mobile-toggle {
   display: inline-flex;
   align-items: center;
@@ -170,7 +215,36 @@
   color: #ffffff;
 }
 
-@media (min-width: 900px) {
+.nav-mobile-link.is-featured {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border-medium);
+  color: var(--burgundy-900);
+  font-weight: 700;
+}
+
+.nav-mobile-action {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  margin-top: 0.25rem;
+  padding: 0.72rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--burgundy-800);
+  background-color: var(--surface-subtle);
+  color: var(--burgundy-800);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-align: left;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-mobile-action:hover {
+  background-color: var(--burgundy-800);
+  color: #ffffff;
+}
+
+@media (min-width: 1080px) {
   .nav-brand {
     gap: 0.8rem;
     flex: 0 1 auto;

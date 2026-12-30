@@ -5,11 +5,20 @@ import {
 } from '../data/unionData'
 import './MembersSection.css'
 
+function resolvePhotoSrc(photoUrl) {
+  if (!photoUrl) return ''
+  if (/^https?:\/\//i.test(photoUrl) || photoUrl.startsWith('/')) {
+    return photoUrl
+  }
+  return `${import.meta.env.BASE_URL}${photoUrl}`
+}
+
 function MemberAvatar({ photoUrl, monogram, alt, large = false }) {
-  if (photoUrl) {
+  const src = resolvePhotoSrc(photoUrl)
+  if (src) {
     return (
       <img
-        src={photoUrl}
+        src={src}
         alt={alt}
         className={`member-avatar-img ${large ? 'is-large' : ''}`}
         loading="lazy"
@@ -19,6 +28,25 @@ function MemberAvatar({ photoUrl, monogram, alt, large = false }) {
   return (
     <div className={`member-monogram ${large ? 'is-large' : ''}`} aria-hidden="true">
       <span>{monogram}</span>
+    </div>
+  )
+}
+
+function RepAvatar({ photoUrl, code, alt, compact = false }) {
+  const src = resolvePhotoSrc(photoUrl)
+  if (src) {
+    return (
+      <img
+        src={src}
+        alt={alt}
+        className={`rep-avatar-img ${compact ? 'is-compact' : ''}`}
+        loading="lazy"
+      />
+    )
+  }
+  return (
+    <div className={`rep-badge-code ${compact ? 'is-compact' : ''}`} aria-hidden="true">
+      {code}
     </div>
   )
 }
@@ -49,7 +77,7 @@ export function MembersSection() {
                       <MemberAvatar
                         photoUrl={member.photoUrl}
                         monogram={member.monogram}
-                        alt={member.role}
+                        alt={`${member.name} — ${member.role}`}
                         large={isLead}
                       />
                       <div className="member-card-meta">
@@ -67,7 +95,7 @@ export function MembersSection() {
         <div className="members-divider" aria-hidden="true" />
 
         {/* 2. UG Representatives */}
-        <div id="ug-representatives" className="members-group">
+        <div id="ug-representatives" className="members-group members-group-ug">
           <div className="section-header section-header-center">
             <h2 className="section-title">UG Representatives</h2>
             <p className="section-subtitle">
@@ -78,9 +106,11 @@ export function MembersSection() {
           <div className="reps-grid">
             {UG_REPRESENTATIVES.map((rep) => (
               <article key={rep.id} className="rep-card">
-                <div className="rep-badge-code" aria-hidden="true">
-                  {rep.code}
-                </div>
+                <RepAvatar
+                  photoUrl={rep.photoUrl}
+                  code={rep.code}
+                  alt={`${rep.name} — ${rep.department}`}
+                />
                 <div className="rep-info">
                   <span className="rep-code">{rep.department}</span>
                   <h3 className="rep-title">{rep.name}</h3>
@@ -104,9 +134,12 @@ export function MembersSection() {
           <div className="reps-grid reps-grid-pg">
             {PG_REPRESENTATIVES.map((rep) => (
               <article key={rep.id} className="rep-card rep-card-compact">
-                <div className="rep-badge-code is-compact" aria-hidden="true">
-                  {rep.code}
-                </div>
+                <RepAvatar
+                  photoUrl={rep.photoUrl}
+                  code={rep.code}
+                  alt={`${rep.name} — ${rep.program}`}
+                  compact
+                />
                 <div className="rep-info">
                   <span className="rep-code">{rep.program}</span>
                   <h3 className="rep-title">{rep.name}</h3>

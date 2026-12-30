@@ -52,25 +52,47 @@
   line-height: 1.6;
 }
 
-.contact-email-btn {
+.contact-desk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.contact-email-btn,
+.contact-suggestion-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
   padding: 0.72rem 1.3rem;
   border-radius: var(--radius-pill);
-  background: #ffffff;
-  color: var(--burgundy-950);
   font-weight: 700;
   font-size: 0.88rem;
-  box-shadow: var(--shadow-sm);
   transition: transform var(--transition-fast), box-shadow var(--transition-fast),
-    background-color var(--transition-fast);
+    background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.contact-email-btn {
+  background: #ffffff;
+  color: var(--burgundy-950);
+  box-shadow: var(--shadow-sm);
 }
 
 .contact-email-btn:hover {
   transform: translateY(-1px);
   box-shadow: var(--shadow-md);
   background: var(--surface-subtle);
+}
+
+.contact-suggestion-btn {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  color: #ffffff;
+}
+
+.contact-suggestion-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.55);
 }
 
 .contact-social-card {
@@ -123,6 +145,7 @@
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--burgundy-950);
+  overflow-wrap: anywhere;
 }
 
 .contact-social-card p {
@@ -180,6 +203,8 @@
   font-size: 0.84rem;
   font-weight: 600;
   color: var(--burgundy-800);
+  overflow-wrap: anywhere;
+  max-width: 100%;
   transition: color var(--transition-fast);
 }
 
@@ -202,7 +227,8 @@
     height: 44px;
   }
 
-  .contact-email-btn {
+  .contact-email-btn,
+  .contact-suggestion-btn {
     max-width: 100%;
     font-size: 0.84rem;
     padding: 0.68rem 1.1rem;

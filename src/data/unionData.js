@@ -29,7 +29,7 @@ export const EXECUTIVE_TIERS = [
         ktuId: 'TVE23IE044',
         monogram: 'NP',
         email: 'studentsunion@cet.ac.in',
-        photoUrl: '',
+        photoUrl: 'members/exec-chairperson.jpg',
       },
     ],
   },
@@ -44,7 +44,7 @@ export const EXECUTIVE_TIERS = [
         ktuId: 'TVE24AE022',
         monogram: 'AR',
         email: 'studentsunion@cet.ac.in',
-        photoUrl: '',
+        photoUrl: 'members/exec-vice-chair.jpg',
       },
       {
         id: 'exec-gen-sec',
@@ -77,7 +77,7 @@ export const EXECUTIVE_TIERS = [
         className: 'S5ME1',
         ktuId: 'TVE24ME015',
         monogram: 'AS',
-        photoUrl: '',
+        photoUrl: 'members/exec-mag.jpg',
       },
     ],
   },
@@ -91,7 +91,7 @@ export const EXECUTIVE_TIERS = [
         className: 'S7ME2',
         ktuId: 'TVE23ME030',
         monogram: 'AV',
-        photoUrl: '',
+        photoUrl: 'members/exec-uuc-1.jpg',
       },
       {
         id: 'exec-uuc-2',
@@ -100,7 +100,7 @@ export const EXECUTIVE_TIERS = [
         className: 'S5 EC 1',
         ktuId: 'TVE24EC123',
         monogram: 'ST',
-        photoUrl: '',
+        photoUrl: 'members/exec-uuc-2.jpg',
       },
     ],
   },
@@ -114,7 +114,7 @@ export const EXECUTIVE_TIERS = [
         className: 'S7 CS 1',
         ktuId: 'TVE23CS141',
         monogram: 'AE',
-        photoUrl: '',
+        photoUrl: 'members/exec-lr-1.jpg',
       },
       {
         id: 'exec-lr-2',
@@ -123,7 +123,7 @@ export const EXECUTIVE_TIERS = [
         className: 'S7E2',
         ktuId: 'TVE23EE081',
         monogram: 'KJ',
-        photoUrl: '',
+        photoUrl: 'members/exec-lr-2.jpg',
       },
     ],
   },
@@ -135,7 +135,7 @@ export const EXECUTIVE_TIERS = [
         role: 'Sports Secretary',
         name: 'Noel Shaji',
         monogram: 'NS',
-        photoUrl: '',
+        photoUrl: 'members/exec-sports.jpg',
       },
       {
         id: 'exec-scst',
@@ -164,6 +164,7 @@ export const UG_REPRESENTATIVES = [
     name: 'Abhijith K R',
     className: 'S7 C2',
     ktuId: 'TVE23CE003',
+    photoUrl: 'members/ug-ce.jpg',
   },
   {
     id: 'ug-me',
@@ -220,6 +221,7 @@ export const UG_REPRESENTATIVES = [
     name: 'Diya Fathima E P',
     className: 'S9 ARCH',
     ktuId: 'TVE22AR012',
+    photoUrl: 'members/ug-arch.jpg',
   },
 ];
 
@@ -231,6 +233,7 @@ export const PG_REPRESENTATIVES = [
     name: 'Ajesh Kumar S S',
     className: 'M1 EE(CE)',
     ktuId: 'P260035',
+    photoUrl: 'members/pg-12.jpg',
   },
   {
     id: 'pg-10',
@@ -239,6 +242,7 @@ export const PG_REPRESENTATIVES = [
     name: 'Chidambara Das',
     className: 'M1 GI(CE)',
     ktuId: 'P260391',
+    photoUrl: 'members/pg-10.jpg',
   },
   {
     id: 'pg-11',
@@ -247,6 +251,7 @@ export const PG_REPRESENTATIVES = [
     name: 'Bharath Krishna B',
     className: 'M1 GT(CE)',
     ktuId: 'P260020',
+    photoUrl: 'members/pg-11.jpg',
   },
   {
     id: 'pg-13',
@@ -255,6 +260,7 @@ export const PG_REPRESENTATIVES = [
     name: 'Athul Jayachandran',
     className: 'M3 HE(CE)',
     ktuId: 'TVE25CEHE04',
+    photoUrl: 'members/pg-13.jpg',
   },
   {
     id: 'pg-08',
@@ -263,6 +269,7 @@ export const PG_REPRESENTATIVES = [
     name: 'Abhijith R',
     className: 'M1 SE(CE) 1',
     ktuId: 'P260325',
+    photoUrl: 'members/pg-08.jpg',
   },
   {
     id: 'pg-09',
@@ -271,6 +278,7 @@ export const PG_REPRESENTATIVES = [
     name: 'Adithyan M S',
     className: 'M1TT(CE)',
     ktuId: 'P260328',
+    photoUrl: 'members/pg-09.jpg',
   },
   {
     id: 'pg-24',
@@ -287,6 +295,7 @@ export const PG_REPRESENTATIVES = [
     name: 'Suvarna S',
     className: 'M1 MD (ME)',
     ktuId: 'P260152',
+    photoUrl: 'members/pg-25.jpg',
   },
   {
     id: 'pg-26',
@@ -295,6 +304,7 @@ export const PG_REPRESENTATIVES = [
     name: 'Neeraj A Kumar',
     className: 'M1 MA (ME)',
     ktuId: 'P260164',
+    photoUrl: 'members/pg-26.jpg',
   },
   {
     id: 'pg-27',
@@ -303,6 +313,7 @@ export const PG_REPRESENTATIVES = [
     name: 'M Naswa',
     className: 'M1IEME',
     ktuId: 'P260128',
+    photoUrl: 'members/pg-27.jpg',
   },
   {
     id: 'pg-28',
@@ -311,6 +322,7 @@ export const PG_REPRESENTATIVES = [
     name: 'Obin S Stanly',
     className: 'M1 PE (ME)',
     ktuId: 'P260299',
+    photoUrl: 'members/pg-28.jpg',
   },
   {
     id: 'pg-29',
@@ -319,6 +331,7 @@ export const PG_REPRESENTATIVES = [
     name: 'Aswin Thampi',
     className: 'M1 FE (ME)',
     ktuId: 'P260362',
+    photoUrl: 'members/pg-29.jpg',
   },
   {
     id: 'pg-01',
@@ -327,6 +340,7 @@ export const PG_REPRESENTATIVES = [
     name: 'Abhijith P',
     className: 'M1 RE (ME)',
     ktuId: 'P260117',
+    photoUrl: 'members/pg-01.jpg',
   },
   {
     id: 'pg-19',
@@ -335,6 +349,7 @@ export const PG_REPRESENTATIVES = [
     name: 'Anathapadmanabhan H S',
     className: 'M3 EM (EE)',
     ktuId: 'TVE25EEEM02',
+    photoUrl: 'members/pg-19.jpg',
   },
   {
     id: 'pg-20',
@@ -343,6 +358,7 @@ export const PG_REPRESENTATIVES = [
     name: 'Abhishek S A',
     className: 'M1PS(EE)',
     ktuId: 'P260223',
+    photoUrl: 'members/pg-20.jpg',
   },
   {
     id: 'pg-21',
@@ -351,6 +367,7 @@ export const PG_REPRESENTATIVES = [
     name: 'Sravan Murali',
     className: 'M1CS(EE)',
     ktuId: 'P260359',
+    photoUrl: 'members/pg-21.jpg',
   },
   {
     id: 'pg-22',
@@ -359,6 +376,7 @@ export const PG_REPRESENTATIVES = [
     name: 'Abhinav Rajesh',
     className: 'M3GN(EE)',
     ktuId: 'TVE25EEGN01',
+    photoUrl: 'members/pg-22.jpg',
   },
   {
     id: 'pg-23',
@@ -375,6 +393,7 @@ export const PG_REPRESENTATIVES = [
     name: 'Sreehari T',
     className: 'M1 AEI(ECE)',
     ktuId: 'P260334',
+    photoUrl: 'members/pg-14.jpg',
   },
   {
     id: 'pg-15',
@@ -383,6 +402,7 @@ export const PG_REPRESENTATIVES = [
     name: 'Roshan Raj',
     className: 'M3CS(ECE)',
     ktuId: 'TVE25ECCS16',
+    photoUrl: 'members/pg-15.jpg',
   },
   {
     id: 'pg-17',
@@ -391,6 +411,7 @@ export const PG_REPRESENTATIVES = [
     name: 'Helan Rose',
     className: 'M1 MNE(ECE)',
     ktuId: 'P260171',
+    photoUrl: 'members/pg-17.jpg',
   },
   {
     id: 'pg-18',
@@ -423,6 +444,7 @@ export const PG_REPRESENTATIVES = [
     name: 'Sivasandra Santhosh',
     className: 'M1IS(CSE)',
     ktuId: 'P260112',
+    photoUrl: 'members/pg-06.jpg',
   },
   {
     id: 'pg-07',
@@ -431,6 +453,7 @@ export const PG_REPRESENTATIVES = [
     name: 'Nebu Placid',
     className: 'M1 AI (CSE)',
     ktuId: 'P260088',
+    photoUrl: 'members/pg-07.jpg',
   },
   {
     id: 'pg-30',
@@ -439,6 +462,7 @@ export const PG_REPRESENTATIVES = [
     name: 'Aswin A R',
     className: 'S3 MCA',
     ktuId: 'TVE25MCA2026',
+    photoUrl: 'members/pg-30.jpg',
   },
   {
     id: 'pg-31',
@@ -447,6 +471,7 @@ export const PG_REPRESENTATIVES = [
     name: 'Lavanya C',
     className: 'S1MBA 2',
     ktuId: '269053',
+    photoUrl: 'members/pg-31.jpg',
   },
   {
     id: 'pg-04',
@@ -471,6 +496,7 @@ export const PG_REPRESENTATIVES = [
     name: 'Aswathy K',
     className: 'M1 HS(ARCH)',
     ktuId: 'P260324',
+    photoUrl: 'members/pg-02.jpg',
   },
 ];
 

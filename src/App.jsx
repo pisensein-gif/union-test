@@ -1,25 +1,50 @@
 import { useCallback, useEffect, useState } from 'react'
+import { onAuthStateChanged } from 'firebase/auth'
+import { AdminPage } from './components/AdminPage'
+import { CetConnectSection } from './components/CetConnectSection'
 import { ContactSection } from './components/ContactSection'
 import { EventsSection } from './components/EventsSection'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { MembersSection } from './components/MembersSection'
 import { Navbar } from './components/Navbar'
+import { SuggestionModal } from './components/SuggestionModal'
 import { UpdatesSection } from './components/UpdatesSection'
+import { auth } from './firebase/config'
 
 function parseHash() {
   const hash = window.location.hash || '#/'
   if (hash.startsWith('#/updates')) return 'updates'
   if (hash.startsWith('#/news')) return 'news'
+  if (hash.startsWith('#/cet-connect')) return 'cet-connect'
   if (hash.startsWith('#/contact')) return 'contact'
+  if (hash.startsWith('#/admin')) return 'admin'
   return 'home'
 }
 
 function App() {
   const [activeView, setActiveView] = useState(parseHash)
+  const [user, setUser] = useState(null)
+  const [authReady, setAuthReady] = useState(false)
+  const [suggestionOpen, setSuggestionOpen] = useState(() => {
+    const hash = window.location.hash || ''
+    return hash.startsWith('#/suggestions') || hash.startsWith('#/complaints')
+  })
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser)
+      setAuthReady(true)
+    })
+    return () => unsubscribe()
+  }, [])
 
   useEffect(() => {
     const onHashChange = () => {
+      const hash = window.location.hash || ''
+      if (hash.startsWith('#/suggestions') || hash.startsWith('#/complaints')) {
+        setSuggestionOpen(true)
+      }
       setActiveView(parseHash())
     }
     window.addEventListener('hashchange', onHashChange)
@@ -46,6 +71,10 @@ function App() {
     }
   }, [])
 
+  const openSuggestionModal = useCallback(() => {
+    setSuggestionOpen(true)
+  }, [])
+
   return (
     <div
       className="app-shell"
@@ -53,14 +82,18 @@ function App() {
         '--page-banner-bg': `url("${import.meta.env.BASE_URL}aazadi-hero-banner.png")`,
       }}
     >
-      <Navbar activeView={activeView} onNavigate={handleNavigate} />
+      <Navbar
+        activeView={activeView}
+        onNavigate={handleNavigate}
+        onOpenSuggestion={openSuggestionModal}
+      />
 
       <main className="app-main">
         {activeView === 'home' && (
           <>
             <Hero />
             <MembersSection />
-            <ContactSection compact />
+            <ContactSection compact onOpenSuggestion={openSuggestionModal} />
           </>
         )}
 
@@ -96,6 +129,26 @@ function App() {
           </>
         )}
 
+        {activeView === 'cet-connect' && (
+          <>
+            <div className="page-banner">
+              <div className="container page-banner-inner">
+                <span className="eyebrow">Public Dialogue &amp; Legacy</span>
+                <h1 className="page-banner-title">CET Connect</h1>
+                <p className="page-banner-desc">
+                  Charting the future of the College of Engineering Trivandrum as a
+                  public institution in its 89th year — bringing together students,
+                  faculty, alumni, and leading experts.
+                </p>
+              </div>
+            </div>
+            <CetConnectSection
+              onOpenSuggestion={openSuggestionModal}
+              onNavigate={handleNavigate}
+            />
+          </>
+        )}
+
         {activeView === 'contact' && (
           <>
             <div className="page-banner">
@@ -108,12 +161,34 @@ function App() {
                 </p>
               </div>
             </div>
-            <ContactSection />
+            <ContactSection onOpenSuggestion={openSuggestionModal} />
+          </>
+        )}
+
+        {activeView === 'admin' && (
+          <>
+            <div className="page-banner">
+              <div className="container page-banner-inner">
+                <span className="eyebrow">Union Administration</span>
+                <h1 className="page-banner-title">Complaints &amp; Suggestions Desk</h1>
+                <p className="page-banner-desc">
+                  Review, filter, and track status for student suggestions and
+                  complaints submitted to Aazadi — CET College Union 2026–27.
+                </p>
+              </div>
+            </div>
+            <AdminPage user={user} authReady={authReady} />
           </>
         )}
       </main>
 
-      <Footer onNavigate={handleNavigate} />
+      <Footer onNavigate={handleNavigate} onOpenSuggestion={openSuggestionModal} />
+
+      <SuggestionModal
+        isOpen={suggestionOpen}
+        onClose={() => setSuggestionOpen(false)}
+        user={user}
+      />
     </div>
   )
 }

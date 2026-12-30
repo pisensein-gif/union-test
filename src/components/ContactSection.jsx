@@ -1,5 +1,5 @@
 import { EXECUTIVE_TIERS, UNION_META } from '../data/unionData'
-import { InstagramIcon, MailIcon } from './Icons'
+import { InstagramIcon, MailIcon, MessageSquareIcon } from './Icons'
 import './ContactSection.css'
 
 const KEY_LEADS = [
@@ -8,7 +8,7 @@ const KEY_LEADS = [
   EXECUTIVE_TIERS[1].members[1],
 ]
 
-export function ContactSection({ compact = false }) {
+export function ContactSection({ compact = false, onOpenSuggestion }) {
   return (
     <section className={`section ${compact ? 'section-tinted' : ''}`}>
       <div className="container">
@@ -30,10 +30,22 @@ export function ContactSection({ compact = false }) {
             <p>
               {UNION_META.college}, {UNION_META.location}
             </p>
-            <a href={`mailto:${UNION_META.email}`} className="contact-email-btn">
-              <MailIcon size={17} />
-              <span>{UNION_META.email}</span>
-            </a>
+            <div className="contact-desk-actions">
+              <a href={`mailto:${UNION_META.email}`} className="contact-email-btn">
+                <MailIcon size={17} />
+                <span>{UNION_META.email}</span>
+              </a>
+              {onOpenSuggestion && (
+                <button
+                  type="button"
+                  className="contact-suggestion-btn"
+                  onClick={onOpenSuggestion}
+                >
+                  <MessageSquareIcon size={16} />
+                  <span>Suggestion / Complaint Box</span>
+                </button>
+              )}
+            </div>
           </div>
 
           <a

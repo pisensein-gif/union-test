@@ -168,15 +168,14 @@
 
 @media (max-width: 639px) {
   .updates-filter-bar {
-    justify-content: flex-start;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 0.35rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
     margin-bottom: 1.75rem;
-    -webkit-overflow-scrolling: touch;
   }
 
   .updates-filter-pill {
-    flex-shrink: 0;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.8rem;
   }
 }

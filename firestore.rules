@@ -1,0 +1,38 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.token.email.lower()));
+    }
+
+    match /union_submissions/{docId} {
+      // Any authenticated student can submit a suggestion or complaint for their own uid
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.type in ['suggestion', 'complaint']
+        && request.resource.data.status == 'pending';
+
+      // Students can read/monitor their own submissions; admins can read all
+      allow read: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+
+      // Only admins can update submission status or admin remarks
+      allow update: if isAdmin();
+      allow delete: if false;
+    }
+
+    match /admins/{email} {
+      // Signed-in users can check only their own email document in `admins`
+      allow read: if isSignedIn()
+        && request.auth.token.email != null
+        && request.auth.token.email.lower() == email;
+      allow write: if false;
+    }
+  }
+}
