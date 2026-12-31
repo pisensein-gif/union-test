@@ -34,6 +34,64 @@ function App() {
   })
 
   useEffect(() => {
+    const viewMeta = {
+      home: {
+        title: 'ആസാദി — CET College Union 2026–27 | College of Engineering Trivandrum',
+        description:
+          'Official portal of Aazadi (ആസാദി) — CET College Union 2026–27, representing students of the College of Engineering Trivandrum.',
+        image: '/aazadi-hero-poster.png',
+      },
+      'future-of-cet': {
+        title: 'Future of CET — Seminar & Discussion | CET College Union 2026–27',
+        description:
+          'January 4th, 2:00 PM at CETAA Hall. Join students, faculty, alumni, and leading experts to chart the future of CET as a public institution.',
+        image: '/cet-connect-future-of-cet.jpg',
+      },
+      updates: {
+        title: 'Union Updates & Circulars | CET College Union 2026–27',
+        description:
+          'Resolutions, open desk hours, club calls, and official notices from Aazadi — CET College Union 2026–27.',
+        image: '/aazadi-hero-poster.png',
+      },
+      news: {
+        title: 'News & Events | CET College Union 2026–27',
+        description:
+          'Flagship festivals, cultural nights, technical showcases, and union highlights across CET.',
+        image: '/aazadi-hero-poster.png',
+      },
+      contact: {
+        title: 'Contact the Union | CET College Union 2026–27',
+        description:
+          'Reach the 2026–27 Executive Council or share campus feedback with CET College Union.',
+        image: '/aazadi-hero-poster.png',
+      },
+      admin: {
+        title: 'Admin Portal | CET College Union 2026–27',
+        description: 'Union administration portal for reviewing student submissions.',
+        image: '/aazadi-hero-poster.png',
+      },
+    }
+
+    const current = viewMeta[activeView] || viewMeta.home
+    document.title = current.title
+
+    const origin = window.location.origin
+    const setMeta = (selector, attr, val) => {
+      const el = document.querySelector(selector)
+      if (el) el.setAttribute(attr, val)
+    }
+
+    setMeta('meta[name="description"]', 'content', current.description)
+    setMeta('meta[property="og:title"]', 'content', current.title)
+    setMeta('meta[property="og:description"]', 'content', current.description)
+    setMeta('meta[property="og:image"]', 'content', `${origin}${current.image}`)
+    setMeta('meta[property="og:url"]', 'content', window.location.href)
+    setMeta('meta[name="twitter:title"]', 'content', current.title)
+    setMeta('meta[name="twitter:description"]', 'content', current.description)
+    setMeta('meta[name="twitter:image"]', 'content', `${origin}${current.image}`)
+  }, [activeView])
+
+  useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser)
       setAuthReady(true)
@@ -144,10 +202,7 @@ function App() {
                 </p>
               </div>
             </div>
-            <CetConnectSection
-              onOpenSuggestion={openSuggestionModal}
-              onNavigate={handleNavigate}
-            />
+            <CetConnectSection onOpenSuggestion={openSuggestionModal} />
           </>
         )}
 

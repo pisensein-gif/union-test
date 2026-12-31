@@ -150,7 +150,206 @@
 .cet-connect-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.75rem;
+}
+
+.cet-connect-zoom-soon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.72rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--burgundy-900);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+/* Agenda & Speakers Table */
+.cet-agenda-wrap {
+  margin-bottom: clamp(2.75rem, 6vw, 4.5rem);
+}
+
+.cet-agenda-table-card {
+  background: var(--surface);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.cet-agenda-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.cet-agenda-table thead th {
+  padding: 0.95rem 1.25rem;
+  background: linear-gradient(135deg, var(--burgundy-950) 0%, var(--burgundy-800) 100%);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cet-agenda-table tbody tr {
+  border-top: 1px solid var(--border-hairline);
+  vertical-align: top;
+}
+
+.cet-agenda-table tbody tr.is-break-row {
+  background: var(--surface-subtle);
+}
+
+.cet-agenda-table tbody td {
+  padding: 1.25rem;
+}
+
+.cet-agenda-time-cell {
+  width: 140px;
+  white-space: nowrap;
+}
+
+.cet-agenda-time {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--burgundy-900);
+}
+
+.cet-agenda-time24 {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.cet-agenda-session-cell {
+  min-width: 220px;
+}
+
+.cet-agenda-session-title {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--burgundy-950);
+  line-height: 1.25;
+}
+
+.cet-agenda-session-sub {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--burgundy-800);
+}
+
+.cet-agenda-areas {
+  margin: 0.65rem 0 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.cet-agenda-group-label {
+  display: inline-block;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--burgundy-800);
+  margin-bottom: 0.65rem;
+}
+
+.cet-agenda-speakers-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.cet-agenda-speakers-list li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.55rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+.cet-agenda-speakers-list strong {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--burgundy-950);
+}
+
+.cet-agenda-speakers-list span {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.cet-agenda-muted {
+  color: var(--text-muted);
+}
+
+/* Mobile stacked layout for Agenda & Speakers table (zero horizontal scroll) */
+@media (max-width: 759px) {
+  .cet-agenda-table,
+  .cet-agenda-table tbody,
+  .cet-agenda-table tr,
+  .cet-agenda-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .cet-agenda-table thead {
+    display: none;
+  }
+
+  .cet-agenda-table tbody tr {
+    padding: 1rem;
+  }
+
+  .cet-agenda-table tbody td {
+    padding: 0;
+  }
+
+  .cet-agenda-time-cell {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .cet-agenda-time24 {
+    margin-top: 0;
+  }
+
+  .cet-agenda-session-cell {
+    min-width: 0;
+    margin-bottom: 0.85rem;
+  }
+
+  .cet-agenda-table tbody tr.is-break-row .cet-agenda-session-cell {
+    margin-bottom: 0.35rem;
+  }
 }
 
 .cet-connect-domains-grid {
@@ -213,9 +412,11 @@
 @media (max-width: 540px) {
   .cet-connect-actions {
     flex-direction: column;
+    align-items: stretch;
   }
 
-  .cet-connect-actions .btn {
+  .cet-connect-actions .btn,
+  .cet-connect-zoom-soon {
     width: 100%;
   }
 }

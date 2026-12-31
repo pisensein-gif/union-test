@@ -2,11 +2,7 @@ import { EXECUTIVE_TIERS, UNION_META } from '../data/unionData'
 import { InstagramIcon, MailIcon, MessageSquareIcon } from './Icons'
 import './ContactSection.css'
 
-const KEY_LEADS = [
-  EXECUTIVE_TIERS[0].members[0],
-  EXECUTIVE_TIERS[1].members[0],
-  EXECUTIVE_TIERS[1].members[1],
-]
+const KEY_LEADS = [EXECUTIVE_TIERS[0].members[0]]
 
 export function ContactSection({ compact = false, onOpenSuggestion }) {
   return (
